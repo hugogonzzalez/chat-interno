@@ -1,0 +1,766 @@
+/* =====================================================
+   1. VARIABLES: colores, bordes y sombras de todo el sistema
+   ===================================================== */
+:root {
+  /* Fuerza el tema claro, aunque Windows esté en modo oscuro */
+  color-scheme: light;
+
+  /* Colores de fondo */
+  --color-fondo: #f5faf7;
+  --color-fondo-suave: #eef6f1;
+  --color-tarjeta: #ffffff;
+
+  /* Colores de texto */
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+
+  /* Bordes */
+  --color-borde: #e2e8f0;
+
+  /* Verde de acento. El #16a34a es el del logo.
+     Para botones usamos el oscuro, porque el texto blanco se lee mejor sobre él */
+  --color-primario: #16a34a;
+  --color-primario-oscuro: #15803d;
+  --color-primario-hover: #166534;
+  --color-primario-suave: #dcfce7;
+
+  /* Radio de esquinas, sombras y anillo de foco: una sola variable para cada cosa */
+  --radio: 12px;
+  --radio-pequeno: 8px;
+  --sombra: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --sombra-suave: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --anillo-foco: 0 0 0 3px rgba(22, 163, 74, 0.25);
+
+  /* Velocidad de las transiciones */
+  --transicion: 180ms ease;
+
+  /* Fuentes del sistema: no descargamos nada de internet */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* =====================================================
+   2. BASE: reset y tipografía general
+   ===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-fondo);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+  display: block;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-texto);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-suave);
+}
+
+a {
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   3. NAVBAR: barra fina con logo
+   ===================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 1.5rem;
+  background: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+.navbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-texto);
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   4. CAMPOS Y BOTONES: comunes a todas las pantallas
+   ===================================================== */
+input {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pequeno);
+  background: #ffffff;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* Al escribir, el campo se marca en verde */
+input:focus-visible,
+input:focus {
+  border-color: var(--color-primario);
+  box-shadow: var(--anillo-foco);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  background: var(--color-primario-oscuro);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+button:hover {
+  background: var(--color-primario-hover);
+}
+
+/* Al pulsar, el botón se hunde un poco */
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   5. LOGIN Y REGISTRO: tarjeta centrada
+   Solo se aplica a un <main> que tiene un formulario dentro
+   ===================================================== */
+main:has(> form) {
+  max-width: 400px;
+  margin: 9vh auto 0;
+  padding: 2rem 2rem 1.75rem;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+main:has(> form) h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+main > form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+main > p {
+  margin-top: 1.25rem;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* =====================================================
+   6. PÁGINA DEL CHAT: barra lateral + área de mensajes
+   ===================================================== */
+
+/* Ocupa toda la altura que deja la navbar */
+.app-chat {
+  display: flex;
+  height: calc(100vh - 52px);
+  min-height: 560px;
+  background: var(--color-fondo);
+}
+
+/* Barra lateral izquierda */
+.barra-lateral {
+  width: 272px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  background: var(--color-tarjeta);
+  border-right: 1px solid var(--color-borde);
+  overflow-y: auto;
+}
+
+/* Tu nombre arriba */
+.barra-yo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.barra-yo strong {
+  display: block;
+  font-size: 14px;
+  color: var(--color-texto);
+}
+
+.barra-yo span {
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+/* Etiquetas pequeñas: "Canales", "Mensajes directos" */
+.etiqueta {
+  margin: 16px 8px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* Avatar con inicial y punto de estado */
+.avatar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.punto {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  border: 2px solid var(--color-tarjeta);
+}
+
+/* Botón del canal general */
+.canal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.canal:hover {
+  background: var(--color-fondo-suave);
+}
+
+.canal.activo {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+}
+
+.canal-icono {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--color-primario-oscuro);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.canal-info {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primario-hover);
+}
+
+/* Lista de personas conectadas */
+.lista-personas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.persona .avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  background: var(--color-borde);
+  color: var(--color-texto-suave);
+}
+
+.persona:hover {
+  background: var(--color-fondo-suave);
+}
+
+.persona.activo {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+  font-weight: 700;
+}
+
+.persona .nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vacio {
+  margin: 0 8px;
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+/* Contador de mensajes no leídos, tipo pastilla */
+.badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-primario-oscuro);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Botones de la parte inferior de la barra */
+.barra-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.barra-pie button {
+  width: 100%;
+}
+
+/* Botón secundario: blanco con borde */
+.boton-secundario {
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+}
+
+.boton-secundario:hover {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+}
+
+/* Área central: cabecera, mensajes y escritura */
+.area-chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo-suave);
+}
+
+.cabecera-chat {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-chat h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.cabecera-chat p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+/* Zona de mensajes: se desplaza sola cuando hay muchos */
+.lista-mensajes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 28px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Cada mensaje: columna con el nombre (si es ajeno), la burbuja y la hora */
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 70%;
+}
+
+/* Tus mensajes van a la derecha */
+.mensaje.propio {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.mensaje-autor {
+  margin: 0 0 4px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primario-hover);
+}
+
+/* Burbuja de otras personas: blanca */
+.burbuja {
+  padding: 10px 14px;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px 14px 14px 14px;
+  box-shadow: var(--sombra-suave);
+  font-size: 15px;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+/* Burbuja propia: verde */
+.mensaje.propio .burbuja {
+  background: var(--color-primario-oscuro);
+  border-color: transparent;
+  border-radius: 14px 4px 14px 14px;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+/* Hora y estado de visto debajo de la burbuja */
+.mensaje-pie {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+.mensaje-pie .visto {
+  color: var(--color-primario-hover);
+  font-weight: 600;
+}
+
+/* Formulario para escribir, pegado a la parte inferior del área de chat */
+.area-chat > form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 14px 24px 18px;
+  background: var(--color-tarjeta);
+  border-top: 1px solid var(--color-borde);
+}
+
+.area-chat > form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+
+.area-chat > form button {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+/* =====================================================
+   7. PANEL DE ADMINISTRACIÓN: métricas y tabla
+   Se aplica a un <main> sin formulario directo
+   ===================================================== */
+main:not(:has(> form)) {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+main:not(:has(> form)) > h1 {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+/* Cuatro tarjetas de métricas en fila */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  text-align: left;
+}
+
+/* Etiqueta pequeña arriba */
+.tarjeta span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Número grande abajo */
+.tarjeta strong {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primario-hover);
+}
+
+/* Tabla de usuarios */
+.tabla-admin {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+  text-align: left;
+}
+
+.tabla-admin th,
+.tabla-admin td {
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-admin th {
+  background: var(--color-fondo-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Sin línea en la última fila */
+.tabla-admin tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-admin tbody tr {
+  transition: background var(--transicion);
+}
+
+/* Al pasar el ratón por una fila, se resalta */
+.tabla-admin tbody tr:hover td {
+  background: #f0fdf4;
+}
+
+/* El rol de admin se destaca en verde */
+.rol-admin {
+  color: var(--color-primario-hover);
+  font-weight: 700;
+}
+
+/* =====================================================
+   8. RESPONSIVE: pantallas pequeñas (menos de 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  /* La barra lateral pasa encima del chat */
+  .app-chat {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .barra-lateral {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-borde);
+    max-height: 260px;
+  }
+
+  .area-chat {
+    min-height: 70vh;
+  }
+
+  .cabecera-chat {
+    padding: 0 16px;
+  }
+
+  .lista-mensajes {
+    padding: 16px;
+  }
+
+  .mensaje {
+    max-width: 88%;
+  }
+
+  .area-chat > form {
+    padding: 12px 16px 14px;
+  }
+
+  main:not(:has(> form)) {
+    padding: 1rem 0.75rem;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =====================================================
+   9. MOVIMIENTO REDUCIDO: para quien lo tiene desactivado en el sistema
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Inicial del usuario en la esquina superior derecha de la navbar */
+.navbar-avatar {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Botón pequeño de cerrar sesión, junto al logo */
+.boton-cerrar-navbar {
+  min-height: 30px;
+  margin-left: 12px;
+  padding: 4px 12px;
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  font-size: 12px;
+}
+
+.boton-cerrar-navbar:hover {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-hover);
+}
